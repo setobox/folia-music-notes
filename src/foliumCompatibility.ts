@@ -31,9 +31,9 @@ export const methodOf = (owner: Record<string, unknown>, name: string): ((...arg
 };
 
 export const assertSupportedHost = (folium: FoliumClientApi): void => {
-    const version = /^0\.7\.(\d+)(?:[-+].*)?$/u.exec(folium.host.folia ?? '');
-    if (folium.host.folium.major !== 1 || folium.host.folium.minor < 9
-        || folium.env.context !== 'main' || !version || Number(version[1]) < 29) {
+    // The loader enforces mod.json's Folia range. Folia 0.8 still supplies the Folium 1 API.
+    const { major, minor } = folium.host.folium;
+    if (major !== 1 || minor < 9 || folium.env.context !== 'main') {
         throw new NoteImportError('unsupported-host');
     }
 };

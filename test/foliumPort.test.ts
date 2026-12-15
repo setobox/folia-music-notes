@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { FoliumClientApi, FoliumSong } from '../types/folium';
 import { createFoliumPort } from '../src/foliumPort';
@@ -50,6 +51,9 @@ const makeHost = () => {
 };
 let fixture: ReturnType<typeof makeHost>;
 beforeAll(async () => {
+    // The loader must accept the new host before it can call the entry point.
+    const manifest: unknown = JSON.parse(await readFile(new URL('../dist/music-notes/mod.json', import.meta.url), 'utf8'));
+    expect(manifest).toMatchObject({ folium: 1, folia: '>=0.7.29' });
     // Load the shipped entry with a different host Dexie already registered in the same page.
     const hostDexie = { semVer: '4.4.6' };
     vi.stubGlobal(Symbol.for('Dexie'), hostDexie);
@@ -66,6 +70,8 @@ beforeEach(() => { fixture = makeHost(); });
 
 describe('music notes Folium port playback', () => {
     it('keeps the original QQ songmid identity across current playback, imports, bookmarks and saved-note replay', async () => {
+        // Folia 0.8 still exposes Folium 1.10 to mods declaring "folium": 1.
+        fixture.host.host.folia = '0.8.4';
         const mid = '0039MnYb0qxYhV';
         const dto = dtoSong('212877890', 'qq');
         const raw = { ...rawSong(mid, 'qq'), id: 212877890, name: dto.title, qqMid: mid };
