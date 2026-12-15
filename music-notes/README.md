@@ -7,7 +7,7 @@
 ## 安装与使用
 
 1. 在 [Releases](https://github.com/setobox/folia-music-notes/releases/latest) 的 **Assets** 中下载 `music-notes-<版本>.zip`。
-2. 打开 Folia 的「设置 → 模组」，将 ZIP 拖入并启用。安装目录固定为 `mods/music-notes/`，更新时把新版 ZIP 拖到同一位置，再次启用即可。支持 Folia `>=0.7.29 <0.8.0`。
+2. 打开 Folia 的「设置 → 模组」，将 ZIP 拖入并启用。安装目录固定为 `mods/music-notes/`，更新时把新版 ZIP 拖到同一位置，再次启用即可。最低支持 Folia 0.7.29，已适配 Folia 0.8.4。
 3. 在首页打开「音乐笔记」，或在 Folia 前台按 `Ctrl+N`。按 `Esc` 返回资料库，打开弹窗时先关闭弹窗。在「设置 → 模组 → 音乐笔记」可启停快捷键、重新绑定，或点绑定旁的 × 清空。正文停输约 800 毫秒后自动保存，失焦、切歌或离开页面时立即尝试保存。左侧搜索支持正文、标签和时刻文字。
 4. 在笔记页点「播放」开始听歌，「停止」会保留当前位置，点「继续」即可接着听。播放按钮旁的黄色图钉按钮显示当前进度，点它即可「记下这个时刻」并填写注释。也可用底部播放条的图钉，或在播放时按 `Ctrl+K` 执行「记录时刻到笔记」。点击已记录的时间即可尝试从那里播放。
 5. 拖动「全部笔记」里的歌曲或标签，在虚线处松手即可调整顺序。新笔记放在最前，编辑正文会保留它的位置。新标签加在末尾，侧栏和笔记详情共用同一套标签顺序。排序会自动保存，并随笔记备份导出。
@@ -39,7 +39,15 @@ pnpm test
 
 更新 `mod.json` 的版本号，提交并推送源码，再推送匹配的 `v<版本>` 标签。例如首版使用 `v1.0.0`。GitHub Actions 会检查版本、构建、运行测试，并把 ZIP 作为同名 GitHub Release 的附件发布。
 
-GitHub Release 提供作者构建的安装包。Folium 市场的签名是独立流程，市场目前从指定 Git 提交的目录中读取已构建的文件。[市场收录规则](https://github.com/chthollyphile/folium-compound#收录第三方模组)
+Release 发布后，Actions 会下载该版本的安装包，为解压后的 `music-notes/` 创建市场标签（例如 `market-v1.2.3`）。同仓库的 `market` 分支始终指向已同步的最新版本。预览图需要调整时，工作流会为市场生成 16:9 的副本。要补同步已有 Release，在 GitHub 的 **Actions → Sync Folium market → Run workflow** 选择 `main`，输入源码标签（例如 `v1.2.3`）。
+
+提交到 Folium 市场时，可从成功运行的 **Summary** 复制市场标签或完整提交 SHA。两者都指向该版本供审查和签名的文件。[市场收录规则](https://github.com/chthollyphile/folium-compound#收录第三方模组)
+
+| 表单项 | 填写内容 |
+| --- | --- |
+| 源码仓库 | `https://github.com/setobox/folia-music-notes` |
+| 版本 | `market-v1.2.3`（以 1.2.3 为例），或本次运行给出的市场提交 SHA |
+| 模组目录 | `music-notes` |
 
 ## 许可证
 

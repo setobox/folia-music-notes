@@ -11142,8 +11142,8 @@ var Wt = Object.freeze({
 	let r = n;
 	return (...t) => r.call(e, ...t);
 }, fn = (e) => {
-	let t = /^0\.7\.(\d+)(?:[-+].*)?$/u.exec(e.host.folia ?? "");
-	if (e.host.folium.major !== 1 || e.host.folium.minor < 9 || e.env.context !== "main" || !t || Number(t[1]) < 29) throw new P("unsupported-host");
+	let { major: t, minor: n } = e.host.folium;
+	if (t !== 1 || n < 9 || e.env.context !== "main") throw new P("unsupported-host");
 }, pn = (e) => {
 	fn(e);
 	try {
